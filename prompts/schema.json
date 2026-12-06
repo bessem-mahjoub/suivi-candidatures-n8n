@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "pertinent": { "type": "boolean" },
+    "entreprise": { "type": "string" },
+    "poste": { "type": "string" },
+    "statut": {
+      "type": "string",
+      "enum": ["Postulé", "Entretien", "Test technique", "Refus", "Offre", "À vérifier"]
+    },
+    "date": { "type": "string" },
+    "resume": { "type": "string" },
+    "action": { "type": "string" },
+    "confiance": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "required": ["pertinent", "entreprise", "poste", "statut", "date", "resume", "action", "confiance"]
+}

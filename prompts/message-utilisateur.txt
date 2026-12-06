@@ -1,0 +1,8 @@
+Mail à analyser, entre les balises <mail> et </mail> :
+<mail>
+Expéditeur : {{ $json.from }}
+Objet : {{ $json.subject }}
+Date : {{ $json.date }}
+Contenu :
+{{ $json.text }}
+</mail>
