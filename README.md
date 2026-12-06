@@ -26,15 +26,15 @@ Tous les jours à 11 h :
 🆕 2 nouvelles aujourd'hui
 
 📅 ENTRETIENS (1)
-• #87 Ferrovia Data — Data Engineer Junior
+• #87 ******* Data — Data Engineer Junior
    Proposition d'entretien visio de 45 minutes.
    👉 Répondre pour fixer un créneau
 
 ❌ REFUS (1)
-• #12 Dalkia — Data Engineer
+• #12 ****** — Data Engineer
 
 📨 CANDIDATURES CONFIRMÉES (1)
-• 🆕 #100 Nordalys — Data Engineer
+• 🆕 #100 ****** — Data Engineer
 ```
 
 ## Architecture
