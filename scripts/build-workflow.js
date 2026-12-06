@@ -11,6 +11,7 @@ const QUERY = [
   '-label:candidatures-traite',
   '-category:promotions',
   '-from:jobalerts-noreply@linkedin.com',
+  '-subject:expire',
   '{from:myworkday.com from:workday.com from:teamtailor.com from:teamtailor-mail.com',
   'from:jobs-noreply@linkedin.com from:welcometothejungle.com from:smartrecruiters.com',
   'from:lever.co from:greenhouse.io',
@@ -38,8 +39,8 @@ const nodes = [
     id: id(), name: 'Note', type: 'n8n-nodes-base.stickyNote', typeVersion: 1, position: [-120, -260],
   },
   {
-    parameters: { rule: { interval: [{ field: 'days', triggerAtHour: 8 }] } },
-    id: id(), name: 'Tous les jours à 8h', type: 'n8n-nodes-base.scheduleTrigger', typeVersion: 1.2, position: [0, 0],
+    parameters: { rule: { interval: [{ field: 'days', triggerAtHour: 11 }] } },
+    id: id(), name: 'Tous les jours à 11h', type: 'n8n-nodes-base.scheduleTrigger', typeVersion: 1.2, position: [0, 0],
   },
   {
     parameters: {},
@@ -57,7 +58,7 @@ const nodes = [
     parameters: {
       promptType: 'define',
       text: '=' + read('prompts', 'message-utilisateur.txt').trim(),
-      hasOutputParser: true,
+      hasOutputParser: false,
       messages: { messageValues: [{ message: read('prompts', 'prompt-systeme.txt').trim() }] },
     },
     id: id(), name: 'Classifier le mail', type: '@n8n/n8n-nodes-langchain.chainLlm', typeVersion: 1.5,
@@ -66,13 +67,9 @@ const nodes = [
   {
     parameters: {
       model: { __rl: true, value: 'claude-haiku-5-5', mode: 'id' },
-      options: { maxTokensToSample: 600, temperature: 0 },
+      options: { maxTokensToSample: 3000, temperature: 0 },
     },
     id: id(), name: 'Claude Haiku', type: '@n8n/n8n-nodes-langchain.lmChatAnthropic', typeVersion: 1.3, position: [660, 320],
-  },
-  {
-    parameters: { schemaType: 'manual', inputSchema: read('prompts', 'schema.json').trim() },
-    id: id(), name: 'Format JSON', type: '@n8n/n8n-nodes-langchain.outputParserStructured', typeVersion: 1.2, position: [860, 320],
   },
   code('Assembler', '02-assembler.js', [1060, 100], 'runOnceForEachItem'),
   {
@@ -132,13 +129,12 @@ const nodes = [
 
 const main = (...targets) => ({ main: targets.map((t) => (t ? [{ node: t, type: 'main', index: 0 }] : [])) });
 const connections = {
-  'Tous les jours à 8h': main('Mails recrutement'),
+  'Tous les jours à 11h': main('Mails recrutement'),
   'Test manuel': main('Mails recrutement'),
   'Mails recrutement': main('Nettoyer le mail'),
   'Nettoyer le mail': main('Classifier le mail'),
   'Classifier le mail': main('Assembler'),
   'Claude Haiku': { ai_languageModel: [[{ node: 'Classifier le mail', type: 'ai_languageModel', index: 0 }]] },
-  'Format JSON': { ai_outputParser: [[{ node: 'Classifier le mail', type: 'ai_outputParser', index: 0 }]] },
   'Assembler': main('Lire les alias'),
   'Lire les alias': main('Lire le suivi'),
   'Lire le suivi': main('Fusionner les statuts'),

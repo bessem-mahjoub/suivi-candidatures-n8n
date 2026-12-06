@@ -8,7 +8,7 @@ Ordre conseillé. Chaque étape indique sa durée approximative.
 2. Renomme le premier onglet **Suivi**. Fichier → Importer → Importer `modeles/onglet-Suivi.csv` → « Remplacer la feuille actuelle ».
 3. Ajoute un onglet **Alias**, puis importe `modeles/onglet-Alias.csv` de la même façon.
 4. Vérifie que les en-têtes sont **exactement** ceux-ci, accents compris :
-   `Entreprise | Poste | Statut | Date de candidature | Dernier échange | Source | Résumé | Lien du mail | Confiance | Action à faire | Clé`
+   `N° | Entreprise | Poste | Statut | Date de candidature | Dernier échange | Source | Résumé | Lien du mail | Confiance | Action à faire | Clé`
 5. Optionnel : masque la colonne **Clé**. Ajoute une validation de données sur **Statut** et une mise en forme conditionnelle (Refus en rouge, Entretien en vert…).
 
 La table **Alias** sert à regrouper les noms d'une même entreprise. Exemple : une ligne `Dalkia Froid Solutions | Dalkia` range les mails de « Dalkia Froid Solutions » sous « Dalkia ».

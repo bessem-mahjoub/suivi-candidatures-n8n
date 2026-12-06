@@ -1,6 +1,6 @@
 # 📬 Suivi automatique de candidatures — n8n + Claude
 
-Un agent qui lit chaque matin mes mails de recrutement, les classe avec un LLM et tient à jour un tableau de suivi. Il m'envoie aussi un récapitulatif sur Telegram. Je n'ai plus rien à saisir à la main.
+Un agent qui lit chaque matin à 11 h mes mails de recrutement, les classe avec un LLM et tient à jour un tableau de suivi. Il m'envoie aussi un récapitulatif sur Telegram. Je n'ai plus rien à saisir à la main.
 
 > Projet personnel construit pendant ma recherche d'un poste de Data Engineer.
 
@@ -10,7 +10,7 @@ Quand on postule à beaucoup d'offres (LinkedIn, Workday, Teamtailor, Welcome to
 
 ## Ce que fait l'agent
 
-Tous les jours à 8 h :
+Tous les jours à 11 h :
 
 1. il récupère les mails de recrutement des dernières 48 h avec une requête Gmail ciblée ;
 2. il nettoie chaque mail (HTML, historique cité, URL) pour limiter les tokens ;
@@ -18,24 +18,30 @@ Tous les jours à 8 h :
 4. il normalise les noms d'entreprise (« EDF / Dalkia », « Dalkia Froid Solutions » → « Dalkia ») et rattache le mail à la bonne candidature ;
 5. il met à jour le **Google Sheet** sans créer de doublon ;
 6. il pose un libellé Gmail pour ne jamais traiter deux fois le même mail ;
-7. il envoie un **récap Telegram**.
+7. il numérote chaque candidature (#1, #2…) et envoie un **récap Telegram** avec les compteurs : total et mois en cours.
 
 ```
-📬 Suivi candidatures du 05/12
+📬 SUIVI CANDIDATURES — dimanche 6 décembre
+📊 100 candidatures au total · 40 en décembre
+🆕 2 nouvelles aujourd'hui
 
-📅 1 entretien proposé
-❌ 2 refus
-📨 3 accusés de réception
+📅 ENTRETIENS (1)
+• #87 Ferrovia Data — Data Engineer Junior
+   Proposition d'entretien visio de 45 minutes.
+   👉 Répondre pour fixer un créneau
 
-À faire :
-• Entretien : Ferrovia Data (Data Engineer Junior) → Répondre pour fixer un créneau
+❌ REFUS (1)
+• #12 Dalkia — Data Engineer
+
+📨 CANDIDATURES CONFIRMÉES (1)
+• 🆕 #100 Nordalys — Data Engineer
 ```
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Schedule 8h / Manuel] --> B[Gmail<br/>requête filtrée]
+    A[Schedule 11h / Manuel] --> B[Gmail<br/>requête filtrée]
     B --> C[Code<br/>nettoyage]
     C --> D[LLM Chain<br/>Claude Haiku + Structured Output Parser]
     D --> E[Code<br/>validation + repli]

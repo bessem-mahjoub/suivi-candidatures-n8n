@@ -3,7 +3,7 @@
 // applique les règles de priorité des statuts et renvoie uniquement les lignes modifiées.
 
 const FINAUX = new Set(['Refus', 'Offre']);
-const COLONNES = ['Entreprise', 'Poste', 'Statut', 'Date de candidature', 'Dernier échange',
+const COLONNES = ['N°', 'Entreprise', 'Poste', 'Statut', 'Date de candidature', 'Dernier échange',
   'Source', 'Résumé', 'Lien du mail', 'Confiance', 'Action à faire', 'Clé'];
 
 // ---------- Normalisation ----------
@@ -56,6 +56,9 @@ for (const it of $('Lire le suivi').all()) {
   ligne['Dernier échange'] = isoDate(ligne['Dernier échange']);
   lignes.set(String(l['Clé']), ligne);
 }
+
+// Numérotation : chaque nouvelle candidature reçoit le numéro suivant
+let dernierNumero = Math.max(0, ...[...lignes.values()].map((l) => parseInt(l['N°'], 10) || 0));
 
 function nomCanonique(brut) {
   const mx = morceaux(brut);
@@ -139,9 +142,12 @@ for (const m of mails) {
   }
 
   const ancienne = lignes.get(cle);
+  // Pas de numéro pour les lignes à vérifier sans entreprise ou ambiguës (ce ne sont pas encore des candidatures sûres)
+  const numerotable = entreprise && !cle.includes('|?|');
   let ligne;
   if (!ancienne) {
     ligne = {
+      'N°': numerotable ? ++dernierNumero : '',
       'Entreprise': entreprise || 'Inconnu',
       'Poste': poste || 'Inconnu',
       'Statut': statutMail,
@@ -156,6 +162,7 @@ for (const m of mails) {
     };
   } else {
     ligne = { ...ancienne };
+    if (!String(ligne['N°'] ?? '').trim() && numerotable) ligne['N°'] = ++dernierNumero;
     if (estInconnu(ligne['Poste']) && poste) ligne['Poste'] = poste;
     if (!ligne['Source']) ligne['Source'] = m.source;
 
